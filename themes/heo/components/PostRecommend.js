@@ -34,9 +34,7 @@ export default function PostRecommend({ recommendPosts, siteInfo }) {
 
       <div className='grid grid-cols-2 md:grid-cols-3 gap-4'>
         {recommendPosts.map(post => {
-          const headerImage = post?.pageCoverThumbnail
-            ? post?.pageCoverThumbnail
-            : siteInfo?.pageCover
+          const headerImage = post?.pageCoverThumbnail || post?.pageCover || siteInfo?.pageCover
 
           return (
             <SmartLink

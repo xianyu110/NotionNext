@@ -17,9 +17,7 @@ const LatestPostsGroup = ({ latestPosts, siteInfo }) => {
   return (
     <div className='grid grid-cols-2 gap-4'>
       {latestPosts.map(post => {
-        const headerImage = post?.pageCoverThumbnail
-          ? post.pageCoverThumbnail
-          : siteInfo?.pageCover
+        const headerImage = post?.pageCoverThumbnail || post?.pageCover || siteInfo?.pageCover
 
         return (
           <SmartLink

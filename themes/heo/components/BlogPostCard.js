@@ -10,10 +10,13 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
     siteConfig('HEO_POST_LIST_PREVIEW', null, CONFIG) && post.blockMap
   if (
     post &&
-    !post.pageCoverThumbnail &&
+    !post.pageCoverThumbnail && !post.pageCover &&
     siteConfig('HEO_POST_LIST_COVER_DEFAULT', null, CONFIG)
   ) {
     post.pageCoverThumbnail = siteInfo?.pageCover
+  }
+  if (post && !post.pageCoverThumbnail && post.pageCover) {
+    post.pageCoverThumbnail = post.pageCover
   }
   const showPageCover =
     siteConfig('HEO_POST_LIST_COVER', null, CONFIG) &&

@@ -245,7 +245,7 @@ function TopGroup(props) {
                   priority={index === 0}
                   className='h-24 object-cover'
                   alt={p?.title}
-                  src={p?.pageCoverThumbnail || siteInfo?.pageCover}
+                  src={p?.pageCoverThumbnail || p?.pageCover || siteInfo?.pageCover}
                 />
                 <div className='group-hover:text-indigo-600 dark:group-hover:text-yellow-600 line-clamp-2 overflow-hidden m-2 font-semibold'>
                   {p?.title}
@@ -260,7 +260,7 @@ function TopGroup(props) {
         })}
       </div>
       {/* 一个大的跳转文章卡片 */}
-      <TodayCard cRef={todayCardRef} siteInfo={siteInfo} />
+      <TodayCard cRef={todayCardRef} siteInfo={siteInfo} latestPost={latestPosts?.[0] || allNavPages?.[0]} />
     </div>
   )
 }
@@ -316,7 +316,8 @@ function getTopPosts({ latestPosts, allNavPages }) {
  * 英雄区右侧，今日卡牌
  * @returns
  */
-function TodayCard({ cRef, siteInfo }) {
+function TodayCard({ cRef, siteInfo, latestPost }) {
+  const heroCover = latestPost?.pageCover || latestPost?.pageCoverThumbnail || siteInfo?.pageCover
   const router = useRouter()
   const link = siteConfig('HEO_HERO_TITLE_LINK', null, CONFIG)
   const { locale } = useGlobal()
@@ -396,7 +397,7 @@ function TodayCard({ cRef, siteInfo }) {
         {/* 封面图 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={siteInfo?.pageCover}
+          src={heroCover}
           id='today-card-cover'
           className={`${
             isCoverUp ? '' : ' pointer-events-none'

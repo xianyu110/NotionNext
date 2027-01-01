@@ -28,9 +28,7 @@ export default function LatestPostsGroupMini({ latestPosts, siteInfo }) {
       {latestPosts.map(post => {
         const selected =
           currentPath === `${SUB_PATH}/${post.slug}`
-        const headerImage = post?.pageCoverThumbnail
-          ? post.pageCoverThumbnail
-          : siteInfo?.pageCover
+        const headerImage = post?.pageCoverThumbnail || post?.pageCover || siteInfo?.pageCover
 
         return (
           <SmartLink
