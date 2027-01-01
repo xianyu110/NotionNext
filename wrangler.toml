@@ -1,0 +1,9 @@
+name = "maynor1024-blog"
+compatibility_date = "2026-11-06"
+pages_build_output_dir = "out"
+
+[[d1_databases]]
+binding = "BLOG_DB"
+database_name = "maynor1024-blog-db"
+database_id = "9e4de476-51e1-4844-8070-db5fc5f3e160"
+migrations_dir = "migrations"

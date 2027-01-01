@@ -1998,92 +1998,101 @@ svg + .notion-page-title-text {
 
 /* simple table设置 */
 table,
-thead,
-tbody {
+
+/* Cloudflare D1 Markdown article rendering */
+.d1-markdown-body {
+  font-size: 16px;
+  line-height: 1.8;
+  word-break: break-word;
+}
+.d1-markdown-body h1,
+.d1-markdown-body h2,
+.d1-markdown-body h3,
+.d1-markdown-body h4 {
+  font-weight: 700;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  line-height: 1.35;
+}
+.d1-markdown-body h1 { font-size: 1.75em; }
+.d1-markdown-body h2 { font-size: 1.45em; border-bottom: 1px solid rgba(128,128,128,0.2); padding-bottom: 0.25em; }
+.d1-markdown-body h3 { font-size: 1.2em; }
+.d1-markdown-body p { margin: 0.9em 0; }
+.d1-markdown-body ul,
+.d1-markdown-body ol {
+  margin: 0.8em 0;
+  padding-left: 1.6em;
+}
+.d1-markdown-body ul { list-style-type: disc; }
+.d1-markdown-body ol { list-style-type: decimal; }
+.d1-markdown-body li { margin: 0.35em 0; }
+.d1-markdown-body blockquote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 4px solid #6366f1;
+  background: rgba(99, 102, 241, 0.06);
+  border-radius: 0 6px 6px 0;
+}
+.d1-markdown-body pre {
+  margin: 1em 0;
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+.d1-markdown-body code:not(pre code) {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: rgba(135, 131, 120, 0.15);
+  color: #eb5757;
+  font-size: 0.9em;
+}
+.d1-markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1em auto;
   display: block;
 }
-
-thead,
-tbody tr {
-  display: table;
+.d1-markdown-body figure.notion-asset-wrapper-image {
+  margin: 1.2em 0;
+  text-align: center;
+}
+.d1-markdown-body figcaption.notion-asset-caption {
+  font-size: 0.85em;
+  opacity: 0.7;
+  margin-top: 0.4em;
+}
+.d1-markdown-body table {
   width: 100%;
-  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  display: block;
+  overflow-x: auto;
 }
-
-.notion-collection-card {
-  @apply dark:text-gray-200 dark:bg-gray-800 dark:hover:bg-black;
+.d1-markdown-body th,
+.d1-markdown-body td {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  padding: 0.55em 0.8em;
+  text-align: left;
 }
-
-.notion-code-copy {
-  display: none;
+.d1-markdown-body th {
+  background: rgba(128, 128, 128, 0.1);
+  font-weight: 600;
 }
-
-pre[class*='language-mermaid'] {
-  @apply bg-gray-50 dark:bg-gray-200 !important;
+.d1-markdown-body hr {
+  border: none;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  margin: 1.6em 0;
 }
-
-/* mermaid 原文隐藏 */
-code.language-mermaid {
-  display: none;
+.d1-markdown-body a.notion-link {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-
-.mermaid .invisible{
-  visibility: inherit;
-}
-
-.code-toolbar {
-  @apply w-full shadow-md pb-0;
-}
-
-.mermaid > svg {
-  margin: auto;
-}
-
-.notion-equation-inline .katex-display {
-  margin: 0 0 !important;
-}
-
-.notion-external-title {
-  @apply dark:text-white !important;
-}
-
-.notion-external-subtitle {
-  @apply dark:text-gray-400 !important;
-}
-
-.notion-external-block {
-  @apply dark:border-gray-200 !important;
-}
-
-.notion-external-image > svg > g > path {
-  @apply dark:fill-gray-200 !important;
-}
-
-.notion-external-image {
-  @apply w-6 h-6 mx-3 my-2 !important;
-}
-
-/* 表格 #f5f6f8*/
-.notion-simple-table-row {
-}
-
-/* 表格头 新版notion不用 */
-/* .notion-simple-table tr:first-child td {
-  background-color: #f5f6f8;
-  @apply text-center font-bold dark:bg-gray-800 !important;
-} */
-
-.notion-simple-table td {
-  border: 1px solid var(#eee) !important;
-}
-
-/* 视频尺寸bug */
-figure.notion-asset-wrapper.notion-asset-wrapper-video > div {
-  height: 100% !important;
-  width: 100% !important;
-}
-
-/* 画廊左右边线不展示Bug */
-.notion-gallery {
-  padding: 0 16px;
+.dark .d1-markdown-body a.notion-link {
+  color: #818cf8;
 }
